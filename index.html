@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechInfo DZ — Actualités Tech & Télécoms Algérie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --surface: #1e1e2e;
+    --surface2: #252535;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #00e5a0;
+    --accent2: #0066ff;
+    --accent3: #ff3366;
+    --gold: #f5c842;
+    --text: #f0f0f5;
+    --text2: #9090a8;
+    --text3: #5a5a70;
+    --font-head: 'Syne', sans-serif;
+    --font-serif: 'DM Serif Display', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* SELECTION */
+  ::selection { background: var(--accent); color: #000; }
+
+  /* TICKER */
+  .ticker-bar {
+    background: var(--accent);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    position: relative;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 40s linear infinite;
+    padding-left: 100%;
+  }
+  .ticker-inner span { margin: 0 40px; }
+  .ticker-inner span::before { content: '◆ '; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+  /* HEADER */
+  header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 2rem;
+  }
+  .logo {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .logo-badge {
+    background: var(--accent);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+    font-family: var(--font-mono);
+  }
+  nav {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    justify-content: center;
+  }
+  nav a {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+  nav a:hover, nav a.active { color: var(--accent); background: rgba(0,229,160,0.07); }
+
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .btn-api {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-api:hover { border-color: var(--accent); color: var(--accent); }
+  .api-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text3);
+    transition: background 0.3s;
+  }
+  .api-dot.connected { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+  .btn-generate {
+    background: var(--accent);
+    color: #000;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-generate:hover { background: #00ffb3; transform: translateY(-1px); }
+  .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 520px;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .modal h2 {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .modal p { color: var(--text2); font-size: 14px; margin-bottom: 1.5rem; }
+  .modal input[type="text"], .modal input[type="password"], .modal select, .modal textarea {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--accent); }
+  .modal select option { background: var(--bg2); }
+  .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+  .btn-cancel {
+    background: var(--surface);
+    color: var(--text2);
+    border: 1px solid var(--border);
+    font-family: var(--font-head);
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-cancel:hover { color: var(--text); border-color: var(--border2); }
+  .btn-save {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-save:hover { background: #00ffb3; }
+
+  /* MAIN LAYOUT */
+  .page { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; }
+
+  /* HERO SECTION */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2px;
+    margin-bottom: 2px;
+    min-height: 480px;
+  }
+  .hero-main {
+    background: var(--surface);
+    border-radius: var(--radius) 0 0 0;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .hero-main:hover { background: var(--surface2); }
+  .hero-main::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-card {
+    background: var(--surface);
+    flex: 1;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card:hover { background: var(--surface2); }
+  .hero-card:first-child { border-radius: 0 var(--radius) 0 0; }
+  .hero-card:last-child { border-radius: 0 0 var(--radius) 0; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+  .tag-green { background: rgba(0,229,160,0.12); color: var(--accent); }
+  .tag-blue { background: rgba(0,102,255,0.12); color: #4d8fff; }
+  .tag-red { background: rgba(255,51,102,0.12); color: #ff6680; }
+  .tag-gold { background: rgba(245,200,66,0.12); color: var(--gold); }
+  .tag-purple { background: rgba(150,80,255,0.12); color: #b380ff; }
+
+  .hero-main h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .hero-main h1 em { font-style: italic; color: var(--accent); }
+  .hero-main .excerpt {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 520px;
+  }
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+  }
+  .article-meta span { display: flex; align-items: center; gap: 5px; }
+  .meta-dot { width: 3px; height: 3px; background: var(--text3); border-radius: 50%; }
+
+  .hero-card h3 {
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .hero-card .excerpt-sm {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+  .stat-card {
+    background: var(--surface);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stat-card:first-child { border-radius: 0 0 0 var(--radius); }
+  .stat-card:last-child { border-radius: 0 0 var(--radius) 0; }
+  .stat-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .stat-info .val {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-info .lbl {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+  }
+
+  /* GRID SECTION */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    display: block;
+    width: 20px; height: 2px;
+    background: var(--accent);
+  }
+  .see-all {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .see-all:hover { opacity: 1; }
+
+  /* CONTENT GRID */
+  .content-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .article-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .article-card:hover {
+    background: var(--surface2);
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+  .article-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+  .article-card h3 {
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0.5rem 0 0.75rem;
+    color: var(--text);
+  }
+  .article-card .body {
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .article-card .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .read-more {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .read-more::after { content: ' →'; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+  .sidebar-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .sidebar-section h4 {
+    font-family: var(--font-head);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sidebar-section h4::before {
+    content: '';
+    width: 14px; height: 2px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .trend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .trend-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .trend-item:hover { opacity: 0.7; }
+  .trend-num {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--border2);
+    min-width: 30px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .trend-text {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .trend-meta { font-size: 11px; color: var(--text3); font-family: var(--font-mono); margin-top: 3px; }
+
+  /* CATEGORY PILLS */
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--bg3);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+  }
+  .pill:hover, .pill.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  /* AI GENERATE PANEL */
+  .generate-panel {
+    background: linear-gradient(135deg, var(--bg3) 0%, rgba(0,229,160,0.05) 100%);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .generate-panel h4 {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .generate-panel p { font-size: 13px; color: var(--text2); margin-bottom: 1rem; }
+  .topic-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .topic-input:focus { border-color: var(--accent); }
+  .generate-select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    padding: 8px 12px;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .generate-select option { background: var(--bg2); }
+
+  /* ARTICLE READER */
+  .article-reader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+  .article-reader.open { display: block; }
+  .reader-header {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 10;
+    backdrop-filter: blur(20px);
+  }
+  .btn-back {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { color: var(--text); border-color: var(--border2); }
+  .reader-content {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .reader-content .r-tag { margin-bottom: 1.5rem; }
+  .reader-content h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .reader-content h1 em { font-style: italic; color: var(--accent); }
+  .reader-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .reader-body {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text2);
+  }
+  .reader-body p { margin-bottom: 1.5rem; }
+  .reader-body h2 {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 2.5rem 0 1rem;
+  }
+  .reader-body h3 {
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 2rem 0 0.75rem;
+  }
+  .reader-body blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.5rem;
+    background: rgba(0,229,160,0.05);
+    border-radius: 0 8px 8px 0;
+    margin: 2rem 0;
+    font-size: 18px;
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  .reader-body strong { color: var(--text); font-weight: 500; }
+  .reader-body ul, .reader-body ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .reader-body li { margin-bottom: 0.5rem; }
+
+  /* LOADING */
+  .loading-spinner {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    padding: 12px 0;
+  }
+  .loading-spinner.visible { display: flex; }
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(0,229,160,0.2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: var(--accent); }
+  .toast.error { border-color: var(--accent3); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  footer .f-brand {
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  footer .f-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  footer h5 {
+    font-family: var(--font-head);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+  footer ul { list-style: none; }
+  footer ul li {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  footer ul li:hover { color: var(--accent); }
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .content-layout { grid-template-columns: 1fr; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-side { flex-direction: row; }
+    .hero-card:first-child { border-radius: 0; }
+    .hero-card:last-child { border-radius: 0 0 var(--radius) 0; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .articles-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    nav { display: none; }
+    .hero-side { flex-direction: column; }
+    .sidebar { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* AI badge */
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,160,0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Highlight bar */
+  .highlight-bar {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.5rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .highlight-bar:hover { background: var(--surface2); }
+  .highlight-bar h4 {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .highlight-bar p { font-size: 12px; color: var(--text2); }
+  .highlight-bar .arr { color: var(--text3); font-size: 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner" id="ticker">
+    <span>Algérie Télécom lance la 5G dans 12 wilayas</span>
+    <span>Djezzy atteint 22 millions d'abonnés</span>
+    <span>Startup algérienne lève 2M$ en seed funding</span>
+    <span>Ooredoo déploie la fibre optique dans 50 nouvelles zones</span>
+    <span>Le marché fintech algérien en pleine expansion</span>
+    <span>GAFAM s'intéresse au marché maghrébin</span>
+    <span>La transformation digitale s'accélère dans l'administration algérienne</span>
+    <span>CPA bank lance son application mobile nouvelle génération</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showHome()">
+      TechInfo<span style="color:var(--accent)">DZ</span>
+      <span class="logo-badge">IA</span>
+    </div>
+    <nav>
+      <a class="active" onclick="filterCategory('tous')">Tout</a>
+      <a onclick="filterCategory('télécoms')">Télécoms</a>
+      <a onclick="filterCategory('startups')">Startups</a>
+      <a onclick="filterCategory('mobile')">Mobile</a>
+      <a onclick="filterCategory('tic')">TIC</a>
+      <a onclick="filterCategory('algérie')">Algérie</a>
+      <a onclick="filterCategory('entreprises')">Entreprises</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-api" onclick="openModal('api')">
+        <span class="api-dot" id="apiDot"></span>
+        API Mistral
+      </button>
+      <button class="btn-generate" id="mainGenBtn" onclick="openModal('generate')" disabled>
+        ✦ Générer
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- API KEY MODAL -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal">
+    <h2>⚙ Configuration API Mistral</h2>
+    <p>Connectez votre clé API Mistral AI pour activer la génération d'articles intelligents propulsés par IA.</p>
+    <input type="password" id="apiKeyInput" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+    <p style="font-size:12px;color:var(--text3);margin-top:-0.5rem;margin-bottom:1rem;">
+      Obtenez votre clé sur <a href="https://console.mistral.ai" target="_blank" style="color:var(--accent)">console.mistral.ai</a>
+    </p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('api')">Annuler</button>
+      <button class="btn-save" onclick="saveApiKey()">Connecter</button>
+    </div>
+  </div>
+</div>
+
+<!-- GENERATE MODAL -->
+<div class="modal-overlay" id="generateModal">
+  <div class="modal">
+    <h2>✦ Générer un Article IA</h2>
+    <p>Décrivez le sujet de l'article à rédiger. Notre IA Mistral produira un article de presse professionnel.</p>
+    <textarea class="topic-input" id="topicInput" rows="4" placeholder="Ex: L'impact de la 5G sur les entreprises algériennes en 2025..."></textarea>
+    <select class="generate-select" id="categorySelect">
+      <option value="Télécoms">Télécoms</option>
+      <option value="Startups">Startups & Innovation</option>
+      <option value="Mobile">Mobile & Applications</option>
+      <option value="TIC">TIC & Numérique</option>
+      <option value="Algérie">Algérie Tech</option>
+      <option value="Entreprises">Entreprises & Business</option>
+      <option value="Actualités">Actualités Générales</option>
+    </select>
+    <select class="generate-select" id="formatSelect">
+      <option value="article">Article d'actualité</option>
+      <option value="analyse">Analyse approfondie</option>
+      <option value="interview">Format interview</option>
+      <option value="reportage">Reportage terrain</option>
+    </select>
+    <div class="loading-spinner" id="genSpinner">
+      <div class="spinner"></div>
+      <span>Mistral AI rédige votre article...</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('generate')">Annuler</button>
+      <button class="btn-save" id="genSubmitBtn" onclick="generateArticle()">Générer l'article</button>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE READER -->
+<div class="article-reader" id="articleReader">
+  <div class="reader-header">
+    <button class="btn-back" onclick="closeReader()">← Retour</button>
+    <span class="logo">TechInfo<span style="color:var(--accent)">DZ</span></span>
+    <span style="flex:1"></span>
+    <span class="ai-badge" id="readerAiBadge" style="display:none">✦ MISTRAL AI</span>
+  </div>
+  <div class="reader-content" id="readerContent"></div>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page" id="mainPage">
+
+  <!-- HERO -->
+  <div class="hero" id="heroSection">
+    <!-- populated by JS -->
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(0,229,160,0.1)">📡</div>
+      <div class="stat-info">
+        <div class="val">47M+</div>
+        <div class="lbl">abonnés mobile DZ</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(0,102,255,0.1)">🚀</div>
+      <div class="stat-info">
+        <div class="val" id="articleCount">6</div>
+        <div class="lbl">articles publiés</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(245,200,66,0.1)">💡</div>
+      <div class="stat-info">
+        <div class="val">340+</div>
+        <div class="lbl">startups algériennes</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(255,51,102,0.1)">⚡</div>
+      <div class="stat-info">
+        <div class="val" id="aiCount">0</div>
+        <div class="lbl">articles IA générés</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-layout">
+    <div>
+      <div class="section-header">
+        <span class="section-title">Dernières actualités</span>
+        <span class="see-all" onclick="filterCategory('tous')">Voir tout →</span>
+      </div>
+      <div class="articles-grid" id="articlesGrid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- GENERATE PANEL -->
+      <div class="generate-panel" id="generatePanelSidebar">
+        <h4>✦ Génération IA</h4>
+        <p id="genPanelMsg">Connectez votre clé API Mistral pour générer des articles de presse automatiquement.</p>
+        <button class="btn-generate" style="width:100%;border-radius:8px;" onclick="openModal('api')" id="genPanelBtn">
+          Configurer l'API
+        </button>
+      </div>
+
+      <!-- TRENDING -->
+      <div class="sidebar-section">
+        <h4>Tendances</h4>
+        <div id="trendingList"></div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="sidebar-section">
+        <h4>Catégories</h4>
+        <div class="category-pills">
+          <span class="pill active" onclick="filterCategory('tous')">Tout</span>
+          <span class="pill" onclick="filterCategory('télécoms')">Télécoms</span>
+          <span class="pill" onclick="filterCategory('startups')">Startups</span>
+          <span class="pill" onclick="filterCategory('mobile')">Mobile</span>
+          <span class="pill" onclick="filterCategory('tic')">TIC</span>
+          <span class="pill" onclick="filterCategory('algérie')">Algérie</span>
+          <span class="pill" onclick="filterCategory('entreprises')">Entreprises</span>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHTS -->
+      <div class="sidebar-section">
+        <h4>À la une</h4>
+        <div id="highlightsList"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-brand">TechInfo<span style="color:var(--accent)">DZ</span></div>
+    <div class="f-desc">Le média de référence pour les actualités tech, télécoms, startups et numérique en Algérie. Propulsé par l'IA Mistral.</div>
+  </div>
+  <div>
+    <h5>Rubriques</h5>
+    <ul>
+      <li>Télécommunications</li>
+      <li>Startups & Innovation</li>
+      <li>Mobile & Applications</li>
+      <li>TIC & Numérique</li>
+      <li>Entreprises</li>
+    </ul>
+  </div>
+  <div>
+    <h5>À propos</h5>
+    <ul>
+      <li>Contact rédaction</li>
+      <li>Publier un communiqué</li>
+      <li>Newsletter</li>
+      <li>Politique de confidentialité</li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 TechInfoDZ — Tous droits réservés</span>
+  <span>Propulsé par <span style="color:var(--accent)">Mistral AI</span> • Algérie</span>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== STATE ==========
+let apiKey = localStorage.getItem('mistral_api_key') || '';
+let articles = [];
+let aiGenCount = 0;
+let currentFilter = 'tous';
+
+// ========== DEFAULT ARTICLES ==========
+const defaultArticles = [
+  {
+    id: 1,
+    category: 'Télécoms',
+    categoryTag: 'tag-green',
+    title: 'Algérie Télécom déploie la 5G dans 12 nouvelles wilayas',
+    excerpt: 'L\'opérateur national accélère son déploiement 5G avec une couverture étendue à douze wilayas supplémentaires, portant le total à 28 wilayas couvertes. Un investissement de 150 milliards de dinars est prévu pour 2025.',
+    date: '29 Jan 2025',
+    readTime: '4 min',
+    isAI: false,
+    hero: true
+  },
+  {
+    id: 2,
+    category: 'Startups',
+    categoryTag: 'tag-purple',
+    title: 'La fintech Yalla Flousse lève 1,8 million de dollars',
+    excerpt: 'La startup algérienne spécialisée dans les paiements mobiles annonce une levée de fonds seed auprès de plusieurs investisseurs du Golfe et d\'Europe.',
+    date: '28 Jan 2025',
+    readTime: '3 min',
+    isAI: false
+  },
+  {
+    id: 3,
+    category: 'Mobile',
+    categoryTag: 'tag-blue',
+    title: 'Djezzy lance un forfait 5G illimité à 1990 DA/mois',
+    excerpt: 'L\'opérateur mobile Djezzy surprend le marché avec une offre 5G illimitée à prix compétitif, ciblant les professionnels et grandes consommateurs de data.',
+    date: '27 Jan 2025',
+    readTime: '2 min',
+    isAI: false
+  },
+  {
+    id: 4,
+    category: 'TIC',
+    categoryTag: 'tag-gold',
+    title: 'Le gouvernement algérien accélère sa stratégie e-gov 2030',
+    excerpt: 'Un plan ambitieux de transformation numérique de l\'administration publique est lancé, incluant l\'identité numérique, les paiements électroniques et la dématérialisation des services.',
+    date: '26 Jan 2025',
+    readTime: '5 min',
+    isAI: false
+  },
+  {
+    id: 5,
+    category: 'Algérie',
+    categoryTag: 'tag-red',
+    title: 'Le marché e-commerce algérien dépasse 2 milliards de dollars',
+    excerpt: 'Selon une étude de l\'ARPT, le commerce électronique en Algérie a connu une croissance de 67% en 2024, portée par l\'adoption massive des smartphones et des solutions de paiement en ligne.',
+    date: '25 Jan 2025',
+    readTime: '4 min',
+    isAI: false
+  },
+  {
+    id: 6,
+    category: 'Entreprises',
+    categoryTag: 'tag-blue',
+    title: 'Ooredoo Algérie investit 80 milliards DA dans l\'infrastructure réseau',
+    excerpt: 'L\'opérateur qatari annonce son plus grand plan d\'investissement en Algérie pour moderniser son réseau 4G/5G et étendre sa couverture dans les zones rurales.',
+    date: '24 Jan 2025',
+    readTime: '3 min',
+    isAI: false
+  }
+];
+
+// ========== INIT ==========
+function init() {
+  articles = [...defaultArticles];
+  updateApiStatus();
+  renderHero();
+  renderArticles();
+  renderTrending();
+  renderHighlights();
+}
+
+function updateApiStatus() {
+  const dot = document.getElementById('apiDot');
+  const genBtn = document.getElementById('mainGenBtn');
+  const panelBtn = document.getElementById('genPanelBtn');
+  const panelMsg = document.getElementById('genPanelMsg');
+
+  if (apiKey) {
+    dot.classList.add('connected');
+    genBtn.disabled = false;
+    panelBtn.textContent = '✦ Générer un article';
+    panelBtn.onclick = () => openModal('generate');
+    panelMsg.textContent = 'Mistral AI est connecté. Générez des articles de presse professionnels instantanément.';
+  } else {
+    dot.classList.remove('connected');
+    genBtn.disabled = true;
+    panelBtn.textContent = 'Configurer l\'API';
+    panelBtn.onclick = () => openModal('api');
+    panelMsg.textContent = 'Connectez votre clé API Mistral pour générer des articles de presse automatiquement.';
+  }
+}
+
+// ========== RENDER ==========
+function renderHero() {
+  const hero = articles.filter(a => a.hero || articles.indexOf(a) === 0);
+  const mainArt = articles[0];
+  const sideArts = articles.slice(1, 3);
+
+  const tagClass = mainArt.categoryTag || 'tag-green';
+
+  document.getElementById('heroSection').innerHTML = `
+    <div class="hero-main" onclick="openArticle(${mainArt.id})">
+      <div class="tag ${tagClass}">${mainArt.category}</div>
+      ${mainArt.isAI ? '<span class="ai-badge" style="margin-bottom:0.75rem;display:inline-flex">✦ MISTRAL AI</span>' : ''}
+      <h1>${mainArt.title.replace(/([A-ZÉÀÙÂÎÔÛÊ][a-zéàùâîôûê]+ [a-zéàùâîôûê]+ [a-zéàùâîôûê]+)/g, '<em>$1</em>')}</h1>
+      <p class="excerpt">${mainArt.excerpt}</p>
+      <div class="article-meta">
+        <span>📅 ${mainArt.date}</span>
+        <div class="meta-dot"></div>
+        <span>⏱ ${mainArt.readTime} de lecture</span>
+        ${mainArt.isAI ? '<div class="meta-dot"></div><span style="color:var(--accent)">✦ IA</span>' : ''}
+      </div>
+    </div>
+    <div class="hero-side">
+      ${sideArts.map(a => `
+        <div class="hero-card" onclick="openArticle(${a.id})">
+          <div class="tag ${a.categoryTag || 'tag-blue'}">${a.category}</div>
+          <h3>${a.title}</h3>
+          <p class="excerpt-sm">${a.excerpt}</p>
+          <div class="article-meta" style="font-size:11px">
+            <span>${a.date}</span>
+            ${a.isAI ? '<span style="color:var(--accent)">✦ IA</span>' : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderArticles(filter) {
+  const filtered = filter && filter !== 'tous'
+    ? articles.filter(a => a.category.toLowerCase().includes(filter) || a.categoryTag.includes(filter))
+    : articles;
+
+  const displayArts = filtered.slice(3);
+
+  document.getElementById('articlesGrid').innerHTML = displayArts.map(a => `
+    <div class="article-card" onclick="openArticle(${a.id})">
+      <div class="tag ${a.categoryTag || 'tag-green'}" style="margin-bottom:0.75rem">
+        ${a.category}
+        ${a.isAI ? ' <span class="ai-badge">✦ IA</span>' : ''}
+      </div>
+      <h3>${a.title}</h3>
+      <p class="body">${a.excerpt}</p>
+      <div class="footer">
+        <div class="article-meta" style="font-size:11px">
+          <span>📅 ${a.date}</span>
+          <div class="meta-dot"></div>
+          <span>${a.readTime || '3 min'}</span>
+        </div>
+        <span class="read-more">Lire</span>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--text3);font-size:14px;padding:2rem 0">Aucun article dans cette catégorie.</p>';
+
+  document.getElementById('articleCount').textContent = articles.length;
+}
+
+function renderTrending() {
+  const trending = [...articles].reverse().slice(0, 4);
+  document.getElementById('trendingList').innerHTML = trending.map((a, i) => `
+    <div class="trend-item" onclick="openArticle(${a.id})">
+      <span class="trend-num">0${i+1}</span>
+      <div>
+        <div class="trend-text">${a.title}</div>
+        <div class="trend-meta">${a.category} • ${a.date}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderHighlights() {
+  const highlights = articles.slice(0, 3);
+  document.getElementById('highlightsList').innerHTML = highlights.map(a => `
+    <div class="highlight-bar" onclick="openArticle(${a.id})">
+      <div>
+        <h4>${a.title}</h4>
+        <p>${a.category} • ${a.date}</p>
+      </div>
+      <span class="arr">›</span>
+    </div>
+  `).join('');
+}
+
+// ========== ARTICLE READER ==========
+function openArticle(id) {
+  const art = articles.find(a => a.id === id);
+  if (!art) return;
+
+  const rc = document.getElementById('readerContent');
+  const aiBadge = document.getElementById('readerAiBadge');
+
+  aiBadge.style.display = art.isAI ? 'inline-flex' : 'none';
+
+  rc.innerHTML = `
+    <div class="r-tag">
+      <span class="tag ${art.categoryTag || 'tag-green'}">${art.category}</span>
+    </div>
+    <h1>${art.title}</h1>
+    <div class="reader-meta">
+      <span>📅 ${art.date}</span>
+      <span>⏱ ${art.readTime || '4 min'} de lecture</span>
+      ${art.isAI ? '<span style="color:var(--accent)">✦ Généré par Mistral AI</span>' : '<span>Par la rédaction TechInfoDZ</span>'}
+    </div>
+    <div class="reader-body" id="readerBody">
+      ${art.fullContent || generateDefaultContent(art)}
+    </div>
+  `;
+
+  document.getElementById('articleReader').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeReader() {
+  document.getElementById('articleReader').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function generateDefaultContent(art) {
+  return `
+    <p><strong>${art.excerpt}</strong></p>
+    <h2>Contexte et enjeux</h2>
+    <p>Dans un contexte de transformation numérique accélérée, cette actualité s'inscrit dans les grandes mutations que connaît le secteur technologique algérien. Les opérateurs, startups et institutions publiques rivalisent d'initiatives pour moderniser l'écosystème digital national.</p>
+    <blockquote>"L'Algérie se positionne comme un acteur incontournable du numérique en Afrique du Nord, avec un marché en pleine effervescence et des opportunités considérables pour les investisseurs et entrepreneurs."</blockquote>
+    <h2>Analyse et perspectives</h2>
+    <p>Les experts du secteur s'accordent à dire que cette évolution marque un tournant décisif. Les indicateurs économiques et technologiques témoignent d'une dynamique positive, portée par une population jeune et hyper-connectée, avec un taux de pénétration mobile dépassant les 112%.</p>
+    <h3>Impact sur l'écosystème</h3>
+    <p>Les retombées de cette initiative devraient se faire sentir à plusieurs niveaux : création d'emplois dans le secteur tech, amélioration de la qualité de service pour les utilisateurs finaux, et renforcement de la compétitivité des entreprises algériennes sur le marché régional.</p>
+    <h2>Ce qu'il faut retenir</h2>
+    <ul>
+      <li>Une accélération notable dans le secteur des TIC algérien</li>
+      <li>Des investissements conséquents en infrastructure et en innovation</li>
+      <li>Un marché qui attire de plus en plus les investisseurs internationaux</li>
+      <li>Des défis réglementaires et technologiques à surmonter</li>
+    </ul>
+    <p>TechInfoDZ continuera à suivre l'évolution de cette actualité et vous tiendra informé des prochains développements.</p>
+  `;
+}
+
+// ========== MODALS ==========
+function openModal(type) {
+  if (type === 'api') {
+    document.getElementById('apiKeyInput').value = apiKey;
+    document.getElementById('apiModal').classList.add('open');
+  } else if (type === 'generate') {
+    if (!apiKey) { openModal('api'); return; }
+    document.getElementById('generateModal').classList.add('open');
+  }
+}
+
+function closeModal(type) {
+  if (type === 'api') document.getElementById('apiModal').classList.remove('open');
+  if (type === 'generate') document.getElementById('generateModal').classList.remove('open');
+}
+
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key) { showToast('Veuillez entrer une clé API valide', 'error'); return; }
+  apiKey = key;
+  localStorage.setItem('mistral_api_key', key);
+  closeModal('api');
+  updateApiStatus();
+  showToast('✓ Clé API Mistral connectée avec succès', 'success');
+}
+
+// ========== GENERATE ARTICLE ==========
+async function generateArticle() {
+  const topic = document.getElementById('topicInput').value.trim();
+  const category = document.getElementById('categorySelect').value;
+  const format = document.getElementById('formatSelect').value;
+
+  if (!topic) { showToast('Veuillez décrire le sujet de l\'article', 'error'); return; }
+  if (!apiKey) { showToast('Clé API manquante', 'error'); return; }
+
+  const spinner = document.getElementById('genSpinner');
+  const submitBtn = document.getElementById('genSubmitBtn');
+  spinner.classList.add('visible');
+  submitBtn.disabled = true;
+
+  const formatInstructions = {
+    article: 'un article d\'actualité journalistique',
+    analyse: 'une analyse approfondie avec contexte, enjeux et perspectives',
+    interview: 'un article en format questions-réponses avec un expert fictif',
+    reportage: 'un reportage immersif avec témoignages et données de terrain'
+  };
+
+  const systemPrompt = `Tu es un journaliste expert en technologie, télécommunications, startups et numérique en Algérie. 
+Tu rédiges des articles de presse professionnels en français, au style journalistique moderne. 
+Tes articles sont informatifs, précis et engageants. Tu utilises des données chiffrées, des citations et des analyses pertinentes.
+Tu connais parfaitement le marché algérien : Algérie Télécom, Djezzy, Ooredoo, Mobilis, les startups locales, l'ARPT, la transformation digitale.
+Réponds UNIQUEMENT en HTML valide avec les balises suivantes : <p>, <h2>, <h3>, <blockquote>, <ul>, <li>, <strong>.
+Commence directement par le contenu sans balise html/body/head.`;
+
+  const userPrompt = `Rédige ${formatInstructions[format]} sur le sujet suivant pour la catégorie "${category}" :
+
+SUJET : ${topic}
+
+Structure ton article avec :
+1. Un chapeau accrocheur (2-3 phrases)
+2. Contexte et enjeux (avec <h2>)
+3. Développement avec données et chiffres
+4. Une citation pertinente (dans <blockquote>)
+5. Analyse et perspectives (avec <h2>)
+6. Points clés (liste <ul>)
+7. Conclusion
+
+L'article doit faire environ 600-800 mots. Adapte le contenu au marché algérien quand c'est pertinent.`;
+
+  try {
+    const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'mistral-small-latest',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 0.7,
+        max_tokens: 1500
+      })
+    });
+
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.message || 'Erreur API Mistral');
+    }
+
+    const data = await response.json();
+    const content = data.choices[0].message.content;
+
+    // Générer titre depuis le sujet
+    const titleRes = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'mistral-small-latest',
+        messages: [
+          { role: 'user', content: `Génère un titre journalistique accrocheur (max 12 mots) et un résumé (max 2 phrases, 30 mots) pour un article sur : "${topic}". 
+Format JSON: {"titre": "...", "resume": "..."}. Réponds UNIQUEMENT avec le JSON.` }
+        ],
+        temperature: 0.8,
+        max_tokens: 150
+      })
+    });
+
+    let titre = topic;
+    let resume = topic;
+    if (titleRes.ok) {
+      const titleData = await titleRes.json();
+      try {
+        const parsed = JSON.parse(titleData.choices[0].message.content.replace(/```json|```/g,'').trim());
+        titre = parsed.titre || topic;
+        resume = parsed.resume || topic;
+      } catch(e) {}
+    }
+
+    const tagMap = {
+      'Télécoms': 'tag-green',
+      'Startups': 'tag-purple',
+      'Mobile': 'tag-blue',
+      'TIC': 'tag-gold',
+      'Algérie': 'tag-red',
+      'Entreprises': 'tag-blue',
+      'Actualités': 'tag-green'
+    };
+
+    const newArticle = {
+      id: Date.now(),
+      category,
+      categoryTag: tagMap[category] || 'tag-green',
+      title: titre,
+      excerpt: resume,
+      date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }),
+      readTime: '5 min',
+      isAI: true,
+      fullContent: content
+    };
+
+    articles.unshift(newArticle);
+    aiGenCount++;
+
+    spinner.classList.remove('visible');
+    submitBtn.disabled = false;
+    closeModal('generate');
+    document.getElementById('topicInput').value = '';
+
+    renderHero();
+    renderArticles(currentFilter);
+    renderTrending();
+    renderHighlights();
+    document.getElementById('aiCount').textContent = aiGenCount;
+
+    showToast('✦ Article généré avec succès !', 'success');
+    setTimeout(() => openArticle(newArticle.id), 600);
+
+  } catch (err) {
+    spinner.classList.remove('visible');
+    submitBtn.disabled = false;
+    showToast('Erreur : ' + err.message, 'error');
+    console.error(err);
+  }
+}
+
+// ========== FILTER ==========
+function filterCategory(cat) {
+  currentFilter = cat;
+
+  // Update nav
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+
+  const catMap = {
+    'tous': 'Tout', 'télécoms': 'Télécoms', 'startups': 'Startups',
+    'mobile': 'Mobile', 'tic': 'TIC', 'algérie': 'Algérie', 'entreprises': 'Entreprises'
+  };
+
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.textContent.trim().toLowerCase() === (catMap[cat] || cat).toLowerCase()) {
+      a.classList.add('active');
+    }
+  });
+
+  if (cat === 'tous') renderArticles();
+  else {
+    const filtered = articles.filter(a =>
+      a.category.toLowerCase().includes(cat) ||
+      a.categoryTag.includes(cat === 'startups' ? 'purple' : cat === 'tic' ? 'gold' : '')
+    );
+    renderArticlesFiltered(filtered);
+  }
+}
+
+function renderArticlesFiltered(filtered) {
+  const displayArts = filtered.length > 3 ? filtered.slice(3) : filtered;
+  document.getElementById('articlesGrid').innerHTML = displayArts.map(a => `
+    <div class="article-card" onclick="openArticle(${a.id})">
+      <div class="tag ${a.categoryTag || 'tag-green'}" style="margin-bottom:0.75rem">
+        ${a.category}
+        ${a.isAI ? ' <span class="ai-badge">✦ IA</span>' : ''}
+      </div>
+      <h3>${a.title}</h3>
+      <p class="body">${a.excerpt}</p>
+      <div class="footer">
+        <div class="article-meta" style="font-size:11px">
+          <span>📅 ${a.date}</span>
+          <div class="meta-dot"></div>
+          <span>${a.readTime || '3 min'}</span>
+        </div>
+        <span class="read-more">Lire</span>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--text3);font-size:14px;padding:2rem 0">Aucun article dans cette catégorie.</p>';
+}
+
+function showHome() {
+  currentFilter = 'tous';
+  renderArticles();
+}
+
+// ========== TOAST ==========
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ========== CLOSE MODALS ON OUTSIDE CLICK ==========
+document.getElementById('apiModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('apiModal')) closeModal('api');
+});
+document.getElementById('generateModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('generateModal')) closeModal('generate');
+});
+
+// ========== KEYBOARD ==========
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal('api');
+    closeModal('generate');
+    if (document.getElementById('articleReader').classList.contains('open')) closeReader();
+  }
+});
+
+// ========== START ==========
+init();
+</script>
+</body>
+</html>
